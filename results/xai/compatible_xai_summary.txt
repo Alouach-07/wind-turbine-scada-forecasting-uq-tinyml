@@ -1,0 +1,9 @@
+Compatible XAI Summary
+======================
+
+The notebook uses the same feature set, per-turbine sequence construction, chronological split, scalers, and model architectures as scada-forecast-final.ipynb.
+
+Top GRU forecast SHAP features: Grid current (A), Stator temperature 1 (°C), Transformer temperature (°C), Density adjusted wind speed (m/s), Blade angle (pitch position) C (°).
+Top GRU uncertainty SHAP features: Grid current (A), Tower Acceleration y (mm/ss), Available Capacity for Production (kW), Density adjusted wind speed (m/s), Stator temperature 1 (°C).
+Top XGBoost forecast SHAP features: Grid current (A), Turbine Power setpoint (kW), Blade angle (pitch position) A (°), Yaw bearing angle (°), Grid voltage (V).
+Top XGBoost uncertainty SHAP features: Drive train acceleration (mm/ss), Grid current (A), Nacelle temperature (°C), Transformer temperature (°C), Turbine Power setpoint (kW).

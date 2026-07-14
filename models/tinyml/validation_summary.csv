@@ -1,0 +1,3 @@
+model,tflite_bytes,teacher_mean_mae_kw,teacher_mean_correlation,teacher_sigma_mae_kw,teacher_sigma_correlation,actual_mean_mae_kw,actual_mean_rmse_kw
+XGBoost+FastKAN-UQ distilled INT8,80056,85.02197,0.98671,3.75228,0.99091,121.75454,167.74901
+GRU+FastKAN-UQ distilled INT8,80056,74.39973,0.98687,20.28243,0.94633,128.53488,174.46638

@@ -1,0 +1,34 @@
+,dtype,missing,missing_pct,unique
+Turbine_ID,int64,0,0.0,6
+Wind speed (m/s),float64,0,0.0,313477
+Density adjusted wind speed (m/s),float64,0,0.0,316223
+Wind direction (°),float64,0,0.0,316170
+Nacelle position (°),float64,0,0.0,82477
+Power (kW),float64,0,0.0,315486
+Turbine Power setpoint (kW),float64,0,0.0,250028
+Available Capacity for Production (kW),float64,0,0.0,530
+Front bearing temperature (°C),float64,0,0.0,157818
+Rear bearing temperature (°C),float64,0,0.0,153973
+Stator temperature 1 (°C),float64,0,0.0,174945
+Nacelle temperature (°C),float64,0,0.0,209627
+Transformer temperature (°C),float64,0,0.0,247017
+Gear oil temperature (°C),float64,0,0.0,182859
+Rotor speed (RPM),float64,0,0.0,305089
+Generator RPM (RPM),float64,0,0.0,315877
+Gearbox speed (RPM),float64,0,0.0,312176
+Blade angle (pitch position) A (°),float64,0,0.0,105162
+Blade angle (pitch position) B (°),float64,0,0.0,105378
+Blade angle (pitch position) C (°),float64,0,0.0,109751
+Yaw bearing angle (°),float64,0,0.0,83513
+Grid voltage (V),float64,0,0.0,311517
+Grid current (A),float64,0,0.0,315997
+Grid frequency (Hz),float64,0,0.0,272674
+Drive train acceleration (mm/ss),float64,0,0.0,311975
+Tower Acceleration X (mm/ss),float64,0,0.0,316194
+Tower Acceleration y (mm/ss),float64,0,0.0,316191
+sin_hour,float64,0,0.0,20
+cos_hour,float64,0,0.0,22
+sin_dayofyear,float64,0,0.0,311
+cos_dayofyear,float64,0,0.0,319
+Energy Export (kWh),float64,0,0.0,875
+anomaly,int64,0,0.0,2

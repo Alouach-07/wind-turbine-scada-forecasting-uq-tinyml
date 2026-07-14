@@ -1,0 +1,31 @@
+feature,mean_abs_shap
+Drive train acceleration (mm/ss),1.5063007977993341
+Grid current (A),1.4692844320436975
+Nacelle temperature (°C),1.394855601044254
+Transformer temperature (°C),1.3906731595430784
+Turbine Power setpoint (kW),1.2952722684227111
+Tower Acceleration X (mm/ss),1.2783997838953804
+Generator RPM (RPM),1.1639243557648504
+Gear oil temperature (°C),1.1345040644343853
+Stator temperature 1 (°C),1.131942346526027
+Rotor speed (RPM),1.1046271840650566
+Tower Acceleration y (mm/ss),1.0484714569020244
+Wind speed (m/s),0.9872096425263623
+Front bearing temperature (°C),0.9693387107999129
+Wind direction (°),0.909892928691347
+Blade angle (pitch position) B (°),0.896954299575109
+cos_hour,0.8415139306251562
+Rear bearing temperature (°C),0.716068946658502
+Gearbox speed (RPM),0.6987212512616913
+Blade angle (pitch position) A (°),0.6706671119003005
+Density adjusted wind speed (m/s),0.6568334969347412
+Blade angle (pitch position) C (°),0.6392316961663943
+sin_hour,0.628128759202609
+Nacelle position (°),0.6252240108033924
+Available Capacity for Production (kW),0.6203707265617776
+Yaw bearing angle (°),0.4818614394607612
+sin_dayofyear,0.4470999371793309
+Grid frequency (Hz),0.37985761090343684
+cos_dayofyear,0.36934482199092183
+Grid voltage (V),0.35084550346985105
+Turbine_ID_encoded,0.0

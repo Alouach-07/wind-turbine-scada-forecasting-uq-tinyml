@@ -1,0 +1,141 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img">
+  <title>Hybrid Deep Learning and TinyML Architecture for SCADA Wind Power Forecasting</title>
+  <desc>Architecture diagram aligned with the final report: Kelmarsh SCADA preparation, forecasting and uncertainty quantification, explainable AI, TinyML conversion, and embedded deployment.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7fbff"/>
+      <stop offset="1" stop-color="#eef5f7"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#16324a" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#31566f"/>
+    </marker>
+    <style>
+      .title{font-family:Segoe UI,Arial,sans-serif;font-size:34px;font-weight:750;fill:#073b5b;letter-spacing:0}
+      .subtitle{font-family:Segoe UI,Arial,sans-serif;font-size:17px;fill:#42677d}
+      .layer-title{font-family:Segoe UI,Arial,sans-serif;font-size:19px;font-weight:750;fill:#0b3d5e;letter-spacing:0}
+      .body{font-family:Segoe UI,Arial,sans-serif;font-size:15px;fill:#31566f}
+      .small{font-family:Segoe UI,Arial,sans-serif;font-size:13px;fill:#49697a}
+      .tag{font-family:Segoe UI,Arial,sans-serif;font-size:12px;font-weight:700;fill:#ffffff}
+      .box{rx:18;filter:url(#shadow);stroke-width:1.5}
+      .arrow{stroke:#31566f;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .thin-arrow{stroke:#5a7b90;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .note{font-family:Segoe UI,Arial,sans-serif;font-size:12.5px;fill:#34596d}
+    </style>
+  </defs>
+
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <rect x="60" y="48" width="1080" height="1380" rx="30" fill="#ffffff" stroke="#c6d7e1" stroke-width="2"/>
+
+  <text x="600" y="105" text-anchor="middle" class="title">Hybrid Deep Learning and TinyML Architecture</text>
+  <text x="600" y="136" text-anchor="middle" class="subtitle">SCADA wind power forecasting with uncertainty quantification, XAI, and embedded deployment</text>
+
+  <!-- Data layer -->
+  <rect x="120" y="185" width="960" height="105" class="box" fill="#edf4f8" stroke="#7ca4ba"/>
+  <rect x="120" y="185" width="125" height="105" rx="18" fill="#0a4669"/>
+  <text x="182" y="228" text-anchor="middle" class="tag">DATA</text>
+  <text x="182" y="249" text-anchor="middle" class="tag">LAYER</text>
+  <text x="275" y="220" class="layer-title">Kelmarsh SCADA 2020 Dataset</text>
+  <text x="275" y="251" class="body">Six turbines - operational, wind, electrical, mechanical, thermal, vibration, and temporal variables</text>
+  <text x="275" y="276" class="small">Target: next-step active power, Power (kW)</text>
+
+  <path d="M600 292 L600 335" class="arrow"/>
+
+  <!-- Prep layer -->
+  <rect x="120" y="335" width="960" height="130" class="box" fill="#eaf7f1" stroke="#5aa87c"/>
+  <rect x="120" y="335" width="125" height="130" rx="18" fill="#0f6b4f"/>
+  <text x="182" y="388" text-anchor="middle" class="tag">DATA</text>
+  <text x="182" y="410" text-anchor="middle" class="tag">PREP</text>
+  <text x="275" y="370" class="layer-title">Cleaning, Feature Engineering, and Time-Series Construction</text>
+  <text x="275" y="402" class="body">Column filtering - interpolation - cyclic time features - final 30-feature representation</text>
+  <text x="275" y="428" class="body">Sliding window: 24 historical SCADA steps -> horizon 1 power forecast</text>
+  <text x="275" y="452" class="small">Chronological split: 70% training, 15% validation, 15% testing; scalers fitted only on training data</text>
+
+  <path d="M600 466 L600 505" class="arrow"/>
+
+  <!-- Core modeling -->
+  <rect x="120" y="505" width="960" height="285" class="box" fill="#f3f1ff" stroke="#8076cf"/>
+  <rect x="120" y="505" width="125" height="285" rx="18" fill="#5149a8"/>
+  <text x="182" y="620" text-anchor="middle" class="tag">MODEL</text>
+  <text x="182" y="642" text-anchor="middle" class="tag">LAYER</text>
+  <text x="275" y="542" class="layer-title">Forecasting and Uncertainty-Aware Modeling</text>
+  <text x="275" y="572" class="body">Deterministic baselines: XGBoost, GRU, TCN, and deterministic FastKAN</text>
+
+  <rect x="275" y="600" width="360" height="130" rx="14" fill="#ffffff" stroke="#b9b3ea" stroke-width="1.4"/>
+  <text x="455" y="628" text-anchor="middle" class="layer-title" style="font-size:17px">GRU + FastKAN-UQ</text>
+  <text x="300" y="660" class="small">Sequence encoder: 2-layer GRU</text>
+  <text x="300" y="684" class="small">FastKAN RBF layers: nonlinear representation</text>
+  <text x="300" y="708" class="small">Outputs: mean + log-variance; MC Dropout</text>
+
+  <rect x="665" y="600" width="360" height="130" rx="14" fill="#ffffff" stroke="#b9b3ea" stroke-width="1.4"/>
+  <text x="845" y="628" text-anchor="middle" class="layer-title" style="font-size:17px">XGBoost + FastKAN-UQ</text>
+  <text x="690" y="660" class="small">XGBoost base forecast on flattened windows</text>
+  <text x="690" y="684" class="small">FastKAN residual correction</text>
+  <text x="690" y="708" class="small">Variance head for probabilistic intervals</text>
+
+  <rect x="275" y="744" width="750" height="30" rx="15" fill="#ece9ff" stroke="#b9b3ea"/>
+  <text x="650" y="764" text-anchor="middle" class="small">Main outputs: point forecast, predictive interval, coverage, interval width, NLL, CRPS, calibration diagnostics</text>
+
+  <path d="M600 790 L600 830" class="arrow"/>
+
+  <!-- SNAP/XAI layer -->
+  <rect x="120" y="830" width="960" height="180" class="box" fill="#fff6e7" stroke="#dda44d"/>
+  <rect x="120" y="830" width="125" height="180" rx="18" fill="#b77712"/>
+  <text x="182" y="900" text-anchor="middle" class="tag">XAI &amp;</text>
+  <text x="182" y="922" text-anchor="middle" class="tag">UQ</text>
+  <text x="275" y="867" class="layer-title">Explainability and Post-Hoc Uncertainty Analysis</text>
+
+  <rect x="275" y="895" width="360" height="78" rx="14" fill="#ffffff" stroke="#e3bd79"/>
+  <text x="455" y="922" text-anchor="middle" class="layer-title" style="font-size:16px">XAI Diagnostics</text>
+  <text x="300" y="949" class="small">SHAP - permutation importance - uncertainty-error plots</text>
+  <text x="300" y="968" class="small">Explains forecast and uncertainty drivers</text>
+
+  <rect x="665" y="895" width="360" height="78" rx="14" fill="#ffffff" stroke="#e3bd79"/>
+  <text x="845" y="922" text-anchor="middle" class="layer-title" style="font-size:16px">SNAP-UQ</text>
+  <text x="690" y="949" class="small">Post-hoc UQ method, not a forecasting model</text>
+  <text x="690" y="968" class="small">Uses frozen GRU + FastKAN-UQ activations</text>
+
+  <path d="M600 1010 L600 1050" class="arrow"/>
+
+  <!-- TinyML layer -->
+  <rect x="120" y="1050" width="960" height="180" class="box" fill="#e9f8fb" stroke="#50a9bd"/>
+  <rect x="120" y="1050" width="125" height="180" rx="18" fill="#08758d"/>
+  <text x="182" y="1123" text-anchor="middle" class="tag">TINYML</text>
+  <text x="182" y="1145" text-anchor="middle" class="tag">BRANCH</text>
+  <text x="275" y="1088" class="layer-title">Embedded Forecasting and TinyML-UQ Deployment Path</text>
+
+  <rect x="275" y="1116" width="235" height="78" rx="14" fill="#ffffff" stroke="#9ed3de"/>
+  <text x="392" y="1143" text-anchor="middle" class="layer-title" style="font-size:15px">Compact Neural Model</text>
+  <text x="300" y="1170" class="small">Dense TFLM-compatible model</text>
+  <text x="300" y="1189" class="small">Input: flattened 24 x 30 window</text>
+
+  <rect x="535" y="1116" width="235" height="78" rx="14" fill="#ffffff" stroke="#9ed3de"/>
+  <text x="652" y="1143" text-anchor="middle" class="layer-title" style="font-size:15px">TinyML-UQ</text>
+  <text x="560" y="1170" class="small">Quantile outputs</text>
+  <text x="560" y="1189" class="small">q0.05, q0.50, q0.95</text>
+
+  <rect x="795" y="1116" width="230" height="78" rx="14" fill="#ffffff" stroke="#9ed3de"/>
+  <text x="910" y="1143" text-anchor="middle" class="layer-title" style="font-size:15px">TFLite Micro Export</text>
+  <text x="820" y="1170" class="small">INT8 quantization</text>
+  <text x="820" y="1189" class="small">C/C++ headers and scaler data</text>
+
+  <path d="M600 1230 L600 1270" class="arrow"/>
+
+  <!-- Outputs layer -->
+  <rect x="120" y="1270" width="960" height="105" class="box" fill="#f5f7f9" stroke="#9caeba"/>
+  <rect x="120" y="1270" width="125" height="105" rx="18" fill="#475c6b"/>
+  <text x="182" y="1312" text-anchor="middle" class="tag">FINAL</text>
+  <text x="182" y="1334" text-anchor="middle" class="tag">OUTPUTS</text>
+  <text x="275" y="1305" class="layer-title">Operational Deliverables</text>
+  <text x="275" y="1337" class="body">Forecasted power - uncertainty interval - XAI explanation - embedded inference artifacts</text>
+  <text x="275" y="1361" class="small">Supports reliable turbine monitoring and low-latency edge experimentation</text>
+
+  <!-- Side feedback notes -->
+  <path d="M1025 1135 C1115 1135 1115 650 1030 650" class="thin-arrow" stroke-dasharray="8 8"/>
+  <text x="1045" y="882" class="note" transform="rotate(90 1045 882)">Evaluation feedback: MAE, RMSE, R2, coverage, width, NLL, CRPS</text>
+
+  <rect x="120" y="1398" width="960" height="1.5" fill="#c6d7e1"/>
+  <text x="600" y="1426" text-anchor="middle" class="note">Aligned with the final report: Forecasting Methodology, UQ, XAI Analysis, TinyML Deployment, and Implementation Workflow</text>
+</svg>

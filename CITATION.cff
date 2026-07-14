@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below and cite the Kelmarsh dataset separately."
+title: "Wind Turbine SCADA Power Forecasting with Uncertainty Quantification and TinyML"
+type: software
+authors:
+  - family-names: "ALOUACH"
+    given-names: "Abdenour"
+version: 1.0.0
+date-released: 2026-07-13
+license: MIT
+keywords:
+  - wind turbine
+  - SCADA
+  - power forecasting
+  - uncertainty quantification
+  - FastKAN
+  - XGBoost
+  - GRU
+  - TinyML
+  - TensorFlow Lite Micro
+  - explainable machine learning
+references:
+  - type: dataset
+    title: "Kelmarsh wind farm data"
+    authors:
+      - family-names: "Plumley"
+        given-names: "Charlie"
+    doi: "10.5281/zenodo.8252025"
+    year: 2023

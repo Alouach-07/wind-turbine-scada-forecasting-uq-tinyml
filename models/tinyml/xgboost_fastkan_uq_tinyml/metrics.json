@@ -1,0 +1,63 @@
+{
+  "student_name": "XGB + FastKAN-UQ TinyML distilled student",
+  "conversion_type": "knowledge distillation; not a direct operator conversion",
+  "student_architecture": "Dense(96)-ReLU-Dense(48)-ReLU-Dense(2)",
+  "input_dim": 720,
+  "output_semantics": [
+    "teacher mean (scaled)",
+    "teacher log-variance (scaled)"
+  ],
+  "tflite_size_bytes": 80056,
+  "epochs_ran": 35,
+  "teacher_to_float_mean_kw": {
+    "mae": 79.22248840332031,
+    "rmse": 105.54914093017578,
+    "correlation": 0.9879532930708568
+  },
+  "teacher_to_int8_mean_kw": {
+    "mae": 85.02196502685547,
+    "rmse": 113.09257507324219,
+    "correlation": 0.9867149570495969
+  },
+  "teacher_to_float_sigma_kw": {
+    "mae": 3.757678985595703,
+    "rmse": 5.031726360321045,
+    "correlation": 0.9918074253030542
+  },
+  "teacher_to_int8_sigma_kw": {
+    "mae": 3.75227689743042,
+    "rmse": 5.084131240844727,
+    "correlation": 0.9909085441014036
+  },
+  "actual_to_teacher_mean_kw": {
+    "mae": 84.89666748046875,
+    "rmse": 130.84429931640625,
+    "correlation": 0.9766271904836419
+  },
+  "actual_to_int8_mean_kw": {
+    "mae": 121.7545394897461,
+    "rmse": 167.74900817871094,
+    "correlation": 0.965319868803915
+  },
+  "quantization": {
+    "input_scale": 0.21717406809329987,
+    "input_zero_point": 86,
+    "output_scale": 0.019113311544060707,
+    "output_zero_point": 15
+  },
+  "target_center": [
+    0.009789960458874702,
+    -3.6427271366119385
+  ],
+  "target_scale": [
+    0.9851654171943665,
+    0.6985291242599487
+  ],
+  "y_mean": 734.5216261422634,
+  "y_scale": 690.6575680705024,
+  "limitations": [
+    "The student approximates teacher behavior and is not numerically identical to XGBoost, GRU, or FastKAN.",
+    "Uncertainty targets distill the aleatoric log-variance head with dropout disabled; MC-dropout epistemic variance is not embedded.",
+    "Physical-board latency, RAM, and energy measurements are not included."
+  ]
+}

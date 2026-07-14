@@ -1,0 +1,31 @@
+model,feature,importance
+XGBoost + FastKAN-UQ,Transformer temperature (°C),3.719510793685913
+XGBoost + FastKAN-UQ,Grid current (A),3.249086380004883
+XGBoost + FastKAN-UQ,sin_hour,3.00421404838562
+XGBoost + FastKAN-UQ,Wind speed (m/s),2.894202470779419
+XGBoost + FastKAN-UQ,Density adjusted wind speed (m/s),2.727092742919922
+XGBoost + FastKAN-UQ,Drive train acceleration (mm/ss),2.3346381187438965
+XGBoost + FastKAN-UQ,Tower Acceleration y (mm/ss),2.2521960735321045
+XGBoost + FastKAN-UQ,Turbine Power setpoint (kW),2.049487352371216
+XGBoost + FastKAN-UQ,Stator temperature 1 (°C),1.7342900037765503
+XGBoost + FastKAN-UQ,Gearbox speed (RPM),1.6822913885116577
+XGBoost + FastKAN-UQ,Generator RPM (RPM),1.5993528366088867
+XGBoost + FastKAN-UQ,Rotor speed (RPM),1.4233330488204956
+XGBoost + FastKAN-UQ,Front bearing temperature (°C),1.1839243173599243
+XGBoost + FastKAN-UQ,cos_hour,1.1129618883132935
+XGBoost + FastKAN-UQ,Tower Acceleration X (mm/ss),1.0435158014297485
+XGBoost + FastKAN-UQ,Nacelle temperature (°C),1.0206553936004639
+XGBoost + FastKAN-UQ,Blade angle (pitch position) A (°),0.6582645773887634
+XGBoost + FastKAN-UQ,Blade angle (pitch position) B (°),0.5400223135948181
+XGBoost + FastKAN-UQ,Rear bearing temperature (°C),0.5159711241722107
+XGBoost + FastKAN-UQ,Blade angle (pitch position) C (°),0.4464585781097412
+XGBoost + FastKAN-UQ,Gear oil temperature (°C),0.4111289978027344
+XGBoost + FastKAN-UQ,Wind direction (°),0.3672460615634918
+XGBoost + FastKAN-UQ,Yaw bearing angle (°),0.36676278710365295
+XGBoost + FastKAN-UQ,Nacelle position (°),0.21979326009750366
+XGBoost + FastKAN-UQ,sin_dayofyear,0.20534013211727142
+XGBoost + FastKAN-UQ,Available Capacity for Production (kW),0.08891094475984573
+XGBoost + FastKAN-UQ,Grid voltage (V),0.046582888811826706
+XGBoost + FastKAN-UQ,cos_dayofyear,0.03822542726993561
+XGBoost + FastKAN-UQ,Grid frequency (Hz),0.022593969479203224
+XGBoost + FastKAN-UQ,Turbine_ID_encoded,0.0

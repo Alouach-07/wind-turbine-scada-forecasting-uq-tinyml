@@ -1,0 +1,15 @@
+*.ipynb text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.cc text eol=lf
+*.h text eol=lf
+*.ino text eol=lf
+*.png binary
+*.pt binary
+*.pkl binary
+*.keras binary
+*.tflite binary
